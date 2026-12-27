@@ -69,7 +69,7 @@
       aiSummary: "ملخص بالذكاء الاصطناعي", aiImprove: "تحسين بالذكاء الاصطناعي", aiTranslate: "ترجمة الملخص",
       proposal: "مقترح — راجعه قبل التطبيق:", accept: "قبول وتطبيق", reject: "رفض",
       coverT: "خطاب التقديم Cover Letter", coverGen: "أنشئ خطاباً من بياناتي", coverDl: "تنزيل الخطاب",
-      importT: "استيراد سيرة قديمة", importHint: "ارفع سيرتك القديمة صورة أو PDF أو DOCX أو TXT أو JSON، وسنقرأها ونحوّلها إلى شكل جديد. ملفات DOCX وTXT وJSON وPDF ذو النص المضمّن تُقرأ على جهازك محلياً ولا تغادره. الصورة وPDF الممسوح يحتاجان قراءة ضوئية: على الجهاز إن دعمها متصفحك، وإلا بالذكاء السحابي بعد موافقتك الصريحة وإن فعّله مالك المنصة. الاستخراج تقريبي وستعاين كل شيء قبل الاعتماد.",
+      importT: "استيراد سيرة قديمة", importHint: "ارفع سيرتك القديمة صورة أو PDF أو DOCX أو TXT أو JSON، وسنقرأها ونحوّلها إلى شكل جديد. ملفات DOCX وTXT وJSON وPDF ذو النص المضمّن تُقرأ على جهازك محلياً ولا تغادره. الصورة وPDF الممسوح يُقرآن ضوئياً على جهازك نفسه مجاناً بالعربية والإنجليزية (قد يستغرق التحميل الأول لحظات)، ولا يُرسل شيء لأي خدمة خارجية إلا بموافقتك الصريحة كخيار إضافي. الاستخراج تقريبي وستعاين كل شيء قبل الاعتماد.",
       importBtn: "استخرج الحقول", imported: "تم الاستخراج، راجع الحقول وعدّلها.",
       importOld: "📥 استيراد سيرة قديمة", importPick: "اختر ملف سيرتك القديمة",
       importReading: "جارٍ قراءة الملف على جهازك…", importReviewT: "مراجعة ما استُخرج من سيرتك القديمة",
@@ -78,8 +78,9 @@
       importMerge: "دمج في سيرتي الحالية", importCancel: "إلغاء",
       importMergeConfirm: "سيُدمج المستخرج في سيرتك الحالية وقد يستبدل حقولاً ممتلئة. هل توافق؟",
       importPrivacy: "الملف لم يغادر جهازك في القراءة المحلية.",
-      importNoText: "لم نجد نصاً مضمّناً في هذا الملف (يبدو ممسوحاً أو صورة). القراءة الضوئية السحابية تحتاج موافقتك وتفعيل مالك المنصة للمفتاح.",
-      importOcrConsent: "لقراءة هذه الصورة/الملف الممسوح سنرسله إلى خدمة ذكاء اصطناعي خارجية. هل توافق على إرساله؟",
+      importNoText: "تعذّرت القراءة المحلية لهذا الملف. جرّب صورة أوضح، أو وافق على القراءة السحابية الاختيارية إن كانت مفعّلة.",
+      importOcrLocal: "جارٍ القراءة الضوئية على جهازك…", importOcrLoad: "جارٍ تجهيز قارئ النصوص على جهازك (مرة واحدة)…",
+      importOcrConsent: "تعذّرت القراءة على جهازك. هل توافق على إرسال الملف إلى خدمة ذكاء اصطناعي خارجية كمحاولة إضافية؟",
       importTooBig: "الملف أكبر من ١٠ ميغابايت.", importBad: "تعذّرت قراءة هذا الملف. جرّب صيغة أخرى أو الصق النص.",
       fieldNames: { name: "الاسم", title: "المسمى الوظيفي", email: "البريد", phone: "الهاتف", summary: "الملخص", experience: "الخبرات", education: "التعليم", skills: "المهارات", languages: "اللغات", courses: "الدورات" },
       consent: "سيُرسل النص المحدد إلى خدمة ذكاء اصطناعي خارجية لمعالجته. هل توافق؟",
@@ -150,7 +151,7 @@
       aiSummary: "AI summary", aiImprove: "AI improvement", aiTranslate: "Translate summary",
       proposal: "Suggestion — review before applying:", accept: "Accept & apply", reject: "Reject",
       coverT: "Cover letter", coverGen: "Generate from my data", coverDl: "Download letter",
-      importT: "Import an old CV", importHint: "Upload your old CV as an image, PDF, DOCX, TXT or JSON and we will read it into a new design. DOCX, TXT, JSON and text-based PDFs are read locally on your device and never leave it. Images and scanned PDFs need OCR: on-device if your browser supports it, otherwise cloud AI only with your explicit consent and if the platform owner enabled it. Extraction is approximate and you review everything before applying.",
+      importT: "Import an old CV", importHint: "Upload your old CV as an image, PDF, DOCX, TXT or JSON and we will read it into a new design. DOCX, TXT, JSON and text-based PDFs are read locally on your device and never leave it. Images and scanned PDFs are OCR-read free on your own device in Arabic and English (first load may take a moment); nothing is sent anywhere unless you explicitly consent to the optional cloud path. Extraction is approximate and you review everything before applying.",
       importBtn: "Extract fields", imported: "Extraction done — please review and edit the fields.",
       importOld: "📥 Import old CV", importPick: "Choose your old CV file",
       importReading: "Reading the file on your device…", importReviewT: "Review what was extracted from your old CV",
@@ -159,8 +160,9 @@
       importMerge: "Merge into my current CV", importCancel: "Cancel",
       importMergeConfirm: "Extracted data will merge into your current CV and may replace filled fields. Agree?",
       importPrivacy: "The file never left your device during local reading.",
-      importNoText: "No embedded text found (it looks scanned or an image). Cloud OCR needs your consent and the owner-enabled key.",
-      importOcrConsent: "To read this image/scanned file we will send it to an external AI service. Do you agree?",
+      importNoText: "Local reading failed for this file. Try a clearer image, or consent to the optional cloud OCR if enabled.",
+      importOcrLocal: "Reading text on your device…", importOcrLoad: "Preparing the on-device text reader (one time)…",
+      importOcrConsent: "On-device reading failed. Agree to send the file to an external AI service as an extra attempt?",
       importTooBig: "File is larger than 10 MB.", importBad: "Could not read this file. Try another format or paste the text.",
       fieldNames: { name: "Name", title: "Job title", email: "Email", phone: "Phone", summary: "Summary", experience: "Experience", education: "Education", skills: "Skills", languages: "Languages", courses: "Courses" },
       consent: "The selected text will be sent to an external AI service for processing. Do you agree?",
@@ -812,6 +814,22 @@
     };
     $("impCancel").onclick = function () { $("modal").classList.add("hidden"); };
   }
+  function localOcr(file, isPdf) {
+    var s = t();
+    toast(s.importOcrLoad);
+    var lastPct = -1;
+    var onProgress = function (status, p) {
+      var pct = Math.round((p || 0) * 100);
+      if (pct !== lastPct && pct % 10 === 0) { lastPct = pct; toast(s.importOcrLocal + " " + pct + "%"); }
+    };
+    var job = isPdf ? window.CVOcr.recognizePdf(file, onProgress)
+                    : window.CVOcr.recognizeImage(file, onProgress);
+    job.then(function (text) {
+      if (text && String(text).trim().length >= 20) {
+        reviewImport(window.CVImporter.parseCVText(text), true);
+      } else cloudOcr(file);
+    }).catch(function () { cloudOcr(file); });
+  }
   function cloudOcr(file) {
     var s = t();
     if (!window.confirm(s.importOcrConsent)) { toast(s.importNoText); return; }
@@ -836,8 +854,13 @@
     if (file.size > 10 * 1024 * 1024) { toast(s.importTooBig); return; }
     toast(s.importReading);
     var name = (file.name || "").toLowerCase();
+    var isPdf = /\.pdf$/.test(name) || file.type === "application/pdf";
+    var isImg = /^image\//.test(file.type);
     var done = function (text) {
-      if (!text || String(text).trim().length < 20) { cloudOcr(file); return; }
+      if (!text || String(text).trim().length < 20) {
+        if (isPdf || isImg) localOcr(file, isPdf); else toast(s.importBad);
+        return;
+      }
       reviewImport(window.CVImporter.parseCVText(text), true);
     };
     var fail = function () { toast(s.importBad); };
@@ -867,9 +890,9 @@
         .then(done).catch(fail);
     } else if (/\.pdf$/.test(name) || file.type === "application/pdf") {
       file.arrayBuffer().then(function (buf) { return window.CVImporter.extractPdf(buf); })
-        .then(done).catch(function () { cloudOcr(file); });
+        .then(done).catch(function () { localOcr(file, true); });
     } else if (/^image\//.test(file.type)) {
-      window.CVImporter.extractImageLocal(file).then(done).catch(function () { cloudOcr(file); });
+      localOcr(file, false);
     } else fail();
   }
 
