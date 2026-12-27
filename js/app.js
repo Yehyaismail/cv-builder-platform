@@ -20,12 +20,12 @@
               ["حسّن وافحص", "درجة اكتمال، فحص ATS، مقارنة بوصف وظيفي، ومساعد صياغة لا يخترع خبرات."],
               ["نزّل واطبع", "PDF بطباعة A4 مضبوطة، DOCX قابل للتحرير، ونسخة نصية لأنظمة ATS."]],
       featT: "مميزات المنصة",
-      feats: [["🎨", "قوالب ديناميكية حقيقية", "كل قالب نظام تصميم يعرض بياناتك فعلياً، لا صور ثابتة."],
-              ["👁️", "معاينة مباشرة A4", "ترى النتيجة أثناء الكتابة، وتطابق الملف النهائي قدر الإمكان."],
-              ["🤖", "مساعد صياغة", "ملخص مهني واقتراح مهارات وتحليل اكتمال من بياناتك فقط."],
-              ["🎯", "فحص ATS", "درجة توافق وكلمات مفتاحية مفقودة مقارنة بالوصف الوظيفي."],
-              ["✉️", "خطاب تقديم", "Cover Letter قابل للتحرير والتنزيل من بيانات سيرتك."],
-              ["🔒", "خصوصية كاملة", "بياناتك على جهازك؛ لا إرسال لخدمة خارجية دون موافقتك الصريحة."]],
+      feats: [["layout", "قوالب ديناميكية حقيقية", "كل قالب نظام تصميم يعرض بياناتك فعلياً، لا صور ثابتة."],
+              ["eye", "معاينة مباشرة A4", "ترى النتيجة أثناء الكتابة، وتطابق الملف النهائي قدر الإمكان."],
+              ["pen", "مساعد صياغة", "ملخص مهني واقتراح مهارات وتحليل اكتمال من بياناتك فقط."],
+              ["target", "فحص ATS", "درجة توافق وكلمات مفتاحية مفقودة مقارنة بالوصف الوظيفي."],
+              ["mail", "خطاب تقديم", "Cover Letter قابل للتحرير والتنزيل من بيانات سيرتك."],
+              ["shield", "خصوصية كاملة", "بياناتك على جهازك؛ لا إرسال لخدمة خارجية دون موافقتك الصريحة."]],
       faqT: "الأسئلة الشائعة",
       faq: [["هل المنصة مجانية؟", "نعم، الإنشاء والمعاينة والتصدير مجانية، ولا تحتاج حساباً."],
             ["أين تُحفظ بياناتي؟", "في متصفحك على جهازك فقط. يمكنك تصديرها JSON أو حذفها نهائياً بزر الحذف في التذييل."],
@@ -86,12 +86,12 @@
               ["Improve & check", "Completeness score, ATS check, job-description match, and an assistant that never invents experience."],
               ["Download & print", "Print-ready A4 PDF, editable DOCX, and a plain-text ATS version."]],
       featT: "Features",
-      feats: [["🎨", "Real dynamic templates", "Every template is a design system rendering your actual data — no static images."],
-              ["👁️", "Live A4 preview", "See the result as you type, matching the final file as closely as possible."],
-              ["🤖", "Writing assistant", "Professional summary, skill suggestions and completeness analysis from your data only."],
-              ["🎯", "ATS check", "Compatibility score and missing keywords versus the job description."],
-              ["✉️", "Cover letter", "An editable, downloadable cover letter built from your CV data."],
-              ["🔒", "Full privacy", "Data lives on your device; nothing is sent anywhere without your explicit consent."]],
+      feats: [["layout", "Real dynamic templates", "Every template is a design system rendering your actual data — no static images."],
+              ["eye", "Live A4 preview", "See the result as you type, matching the final file as closely as possible."],
+              ["pen", "Writing assistant", "Professional summary, skill suggestions and completeness analysis from your data only."],
+              ["target", "ATS check", "Compatibility score and missing keywords versus the job description."],
+              ["mail", "Cover letter", "An editable, downloadable cover letter built from your CV data."],
+              ["shield", "Full privacy", "Data lives on your device; nothing is sent anywhere without your explicit consent."]],
       faqT: "FAQ",
       faq: [["Is it free?", "Yes — creation, preview and export are free, with no account required."],
             ["Where is my data stored?", "In your browser on your device only. Export it as JSON or wipe it permanently from the footer."],
@@ -201,6 +201,14 @@
 
   /* ---------- Home ---------- */
   function tplName(tpl) { return store.lang === "ar" ? tpl.nameAr : tpl.nameEn; }
+  var ICONS = {
+    layout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M9.5 9.5V20"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3.5l3.5 3.5L8 19.5H4.5V16z"/><path d="M14.5 6l3.5 3.5"/></svg>',
+    target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 7.7-7.5 9.5C7.7 19.2 4.5 16.1 4.5 11.5V5.8z"/><path d="M9 11.8l2.2 2.2L15.4 9.8"/></svg>'
+  };
   function renderHome() {
     var s = t();
     document.documentElement.lang = store.lang;
