@@ -69,8 +69,19 @@
       aiSummary: "ملخص بالذكاء الاصطناعي", aiImprove: "تحسين بالذكاء الاصطناعي", aiTranslate: "ترجمة الملخص",
       proposal: "مقترح — راجعه قبل التطبيق:", accept: "قبول وتطبيق", reject: "رفض",
       coverT: "خطاب التقديم Cover Letter", coverGen: "أنشئ خطاباً من بياناتي", coverDl: "تنزيل الخطاب",
-      importT: "استيراد سيرة نصية", importHint: "الصق نص سيرتك وسنحاول استخراج الاسم والبريد والهاتف والمهارات. الاستخراج تقريبي — راجع الحقول بعدها.",
-      importBtn: "استخرج الحقول", imported: "تم الاستخراج التقريبي، راجع الحقول وعدّلها.",
+      importT: "استيراد سيرة قديمة", importHint: "ارفع سيرتك القديمة صورة أو PDF أو DOCX أو TXT أو JSON، وسنقرأها ونحوّلها إلى شكل جديد. ملفات DOCX وTXT وJSON وPDF ذو النص المضمّن تُقرأ على جهازك محلياً ولا تغادره. الصورة وPDF الممسوح يحتاجان قراءة ضوئية: على الجهاز إن دعمها متصفحك، وإلا بالذكاء السحابي بعد موافقتك الصريحة وإن فعّله مالك المنصة. الاستخراج تقريبي وستعاين كل شيء قبل الاعتماد.",
+      importBtn: "استخرج الحقول", imported: "تم الاستخراج، راجع الحقول وعدّلها.",
+      importOld: "📥 استيراد سيرة قديمة", importPick: "اختر ملف سيرتك القديمة",
+      importReading: "جارٍ قراءة الملف على جهازك…", importReviewT: "مراجعة ما استُخرج من سيرتك القديمة",
+      importFound: "استُخرج بنجاح:", importMissing: "لم يُعرف بعد (تعبّئه يدوياً):",
+      importRaw: "النص المقروء من الملف", importAsNew: "اعتماد كسيرة جديدة بالشكل الجديد",
+      importMerge: "دمج في سيرتي الحالية", importCancel: "إلغاء",
+      importMergeConfirm: "سيُدمج المستخرج في سيرتك الحالية وقد يستبدل حقولاً ممتلئة. هل توافق؟",
+      importPrivacy: "الملف لم يغادر جهازك في القراءة المحلية.",
+      importNoText: "لم نجد نصاً مضمّناً في هذا الملف (يبدو ممسوحاً أو صورة). القراءة الضوئية السحابية تحتاج موافقتك وتفعيل مالك المنصة للمفتاح.",
+      importOcrConsent: "لقراءة هذه الصورة/الملف الممسوح سنرسله إلى خدمة ذكاء اصطناعي خارجية. هل توافق على إرساله؟",
+      importTooBig: "الملف أكبر من ١٠ ميغابايت.", importBad: "تعذّرت قراءة هذا الملف. جرّب صيغة أخرى أو الصق النص.",
+      fieldNames: { name: "الاسم", title: "المسمى الوظيفي", email: "البريد", phone: "الهاتف", summary: "الملخص", experience: "الخبرات", education: "التعليم", skills: "المهارات", languages: "اللغات", courses: "الدورات" },
       consent: "سيُرسل النص المحدد إلى خدمة ذكاء اصطناعي خارجية لمعالجته. هل توافق؟",
       aiOff: "الذكاء الاصطناعي السحابي غير مفعّل على هذه النسخة بعد. المساعد المحلي يعمل كاملاً.",
       confirmDel: "حذف هذه السيرة نهائياً؟", confirmWipe: "حذف كل السير والبيانات المحلية نهائياً؟",
@@ -139,8 +150,19 @@
       aiSummary: "AI summary", aiImprove: "AI improvement", aiTranslate: "Translate summary",
       proposal: "Suggestion — review before applying:", accept: "Accept & apply", reject: "Reject",
       coverT: "Cover letter", coverGen: "Generate from my data", coverDl: "Download letter",
-      importT: "Import a text CV", importHint: "Paste your CV text and we will try to extract name, email, phone and skills. Extraction is approximate — review fields afterwards.",
-      importBtn: "Extract fields", imported: "Approximate extraction done — please review and edit the fields.",
+      importT: "Import an old CV", importHint: "Upload your old CV as an image, PDF, DOCX, TXT or JSON and we will read it into a new design. DOCX, TXT, JSON and text-based PDFs are read locally on your device and never leave it. Images and scanned PDFs need OCR: on-device if your browser supports it, otherwise cloud AI only with your explicit consent and if the platform owner enabled it. Extraction is approximate and you review everything before applying.",
+      importBtn: "Extract fields", imported: "Extraction done — please review and edit the fields.",
+      importOld: "📥 Import old CV", importPick: "Choose your old CV file",
+      importReading: "Reading the file on your device…", importReviewT: "Review what was extracted from your old CV",
+      importFound: "Extracted:", importMissing: "Not recognised yet (fill manually):",
+      importRaw: "Text read from the file", importAsNew: "Apply as a new CV in the new design",
+      importMerge: "Merge into my current CV", importCancel: "Cancel",
+      importMergeConfirm: "Extracted data will merge into your current CV and may replace filled fields. Agree?",
+      importPrivacy: "The file never left your device during local reading.",
+      importNoText: "No embedded text found (it looks scanned or an image). Cloud OCR needs your consent and the owner-enabled key.",
+      importOcrConsent: "To read this image/scanned file we will send it to an external AI service. Do you agree?",
+      importTooBig: "File is larger than 10 MB.", importBad: "Could not read this file. Try another format or paste the text.",
+      fieldNames: { name: "Name", title: "Job title", email: "Email", phone: "Phone", summary: "Summary", experience: "Experience", education: "Education", skills: "Skills", languages: "Languages", courses: "Courses" },
       consent: "The selected text will be sent to an external AI service for processing. Do you agree?",
       aiOff: "Cloud AI is not enabled on this deployment yet. The local assistant works fully.",
       confirmDel: "Delete this CV permanently?", confirmWipe: "Delete all local CVs and data permanently?",
@@ -269,7 +291,7 @@
       };
     });
     $("heroTitle").textContent = s.heroT; $("heroSub").textContent = s.heroS;
-    setLabel($("heroCreate"), s.heroCreate); setLabel($("heroTemplates"), s.heroTpl);
+    setLabel($("heroCreate"), s.heroCreate); setLabel($("heroTemplates"), s.heroTpl); setLabel($("heroImport"), s.importOld);
     $("heroPoints").innerHTML = s.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
     /* Live miniature CV card with clearly-labelled sample data, royal-blue accent. */
     var heroTpl = window.CVTemplates.list.filter(function (x) { return x.id === "elegant"; })[0] || window.CVTemplates.list[0];
@@ -536,7 +558,7 @@
     show("editor");
     $("myCvsLabel").textContent = s.myCvs;
     $("cvNew").textContent = s.newCv; $("cvDuplicate").textContent = s.dup; $("cvDelete").textContent = s.del;
-    $("btnImportJson").textContent = s.impJson; $("btnExportJson").textContent = s.expJson;
+    $("btnImportOld").textContent = s.importOld; $("btnImportJson").textContent = s.impJson; $("btnExportJson").textContent = s.expJson;
     $("colorLabel").textContent = s.color; $("fontSizeLabel").textContent = s.fontSize; $("photoLabel").textContent = s.photo;
     $("btnPdf").textContent = s.pdf; $("btnDocx").textContent = s.docx; $("btnTxt").textContent = s.txt;
     $("tplSelect").innerHTML = window.CVTemplates.list.map(function (tpl) {
@@ -685,6 +707,7 @@
       '<div class="field"><textarea id="coverText" rows="9"></textarea></div>' +
       '<button type="button" class="btn outline" id="tCoverDl">' + esc(s.coverDl) + "</button>" +
       "<h3>" + esc(s.importT) + "</h3><p class='muted small'>" + esc(s.importHint) + "</p>" +
+      '<p><button type="button" class="btn primary" id="tImportFile">' + esc(s.importPick) + "</button></p>" +
       '<div class="field"><textarea id="importText" rows="6"></textarea></div>' +
       '<button type="button" class="btn outline" id="tImport">' + esc(s.importBtn) + "</button>";
 
@@ -728,7 +751,8 @@
     $("tCoverDl").onclick = function () {
       download(new Blob([$("coverText").value], { type: "text/plain;charset=utf-8" }), "cover-letter.txt");
     };
-    $("tImport").onclick = function () { importText($("importText").value); };
+    $("tImport").onclick = function () { reviewImport(window.CVImporter.parseCVText($("importText").value), true); };
+    $("tImportFile").onclick = function () { $("oldCvFile").click(); };
   }
   function coverLetter(c) {
     var ar = store.lang === "ar", p = c.personal;
@@ -744,23 +768,109 @@
       "I would welcome the chance to discuss how I can contribute to your team.\n\nKind regards,\n" +
       (p.name || "[Name]") + "\n" + [p.phone, p.email].filter(Boolean).join(" · ");
   }
-  function importText(text) {
-    var c = cv(), lines = String(text || "").split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
-    if (!lines.length) return;
-    var email = text.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
-    var phone = text.match(/(\+?\d[\d\s-]{7,}\d)/);
-    if (email) c.personal.email = email[0];
-    if (phone) c.personal.phone = phone[0].trim();
-    if (!c.personal.name && lines[0].length < 60) c.personal.name = lines[0];
-    var skillLine = lines.filter(function (l) { return /مهارات|skills/i.test(l); })[0];
-    if (skillLine) {
-      skillLine.replace(/.*(مهارات|skills)[:：]?\s*/i, "").split(/[,،|]/).forEach(function (name) {
-        name = name.trim();
-        if (name && name.length < 40) c.skills.push({ name: name, level: 70 });
-      });
-    }
-    if (!c.summary) c.summary = lines.slice(1, 4).join(" ").slice(0, 400);
-    save(); toast(t().imported); store.step = 0; renderStep();
+  /* ---------- Old-CV import: local extraction + review before applying ---------- */
+  function applyImported(parsed, asNew) {
+    var d = parsed.data;
+    var target;
+    if (asNew) {
+      target = blankCV();
+      target.template = cv().template; target.accent = cv().accent;
+      store.cvs.push(target); store.activeId = target.id;
+    } else target = cv();
+    Object.keys(d.personal).forEach(function (k) { if (d.personal[k]) target.personal[k] = d.personal[k]; });
+    if (d.summary) target.summary = d.summary;
+    ["experience", "education", "skills", "courses", "languages"].forEach(function (k) {
+      if (d[k] && d[k].length) target[k] = asNew ? d[k] : target[k].concat(d[k]);
+    });
+    if (target.personal.name) target.name = target.personal.name;
+    store.step = 0; save();
+    $("modal").classList.add("hidden");
+    openEditor(); toast(t().imported);
+  }
+  function reviewImport(parsed, localOnly) {
+    var s = t();
+    if (!parsed || !parsed.found.length) { toast(s.importBad); return; }
+    var names = function (arr) {
+      return arr.map(function (k) { return s.fieldNames[k] || k; }).join(store.lang === "ar" ? "، " : ", ") || "—";
+    };
+    var d = parsed.data;
+    var preview = [d.personal.name, d.personal.title, d.personal.email, d.personal.phone].filter(Boolean).join(" · ");
+    $("modalBody").innerHTML = "<h2>" + esc(s.importReviewT) + "</h2>" +
+      (preview ? '<p class="import-preview">' + esc(preview) + "</p>" : "") +
+      "<p><strong>" + esc(s.importFound) + "</strong> " + esc(names(parsed.found)) + "</p>" +
+      "<p><strong>" + esc(s.importMissing) + "</strong> " + esc(names(parsed.missing)) + "</p>" +
+      (localOnly ? '<p class="muted small">🔒 ' + esc(s.importPrivacy) + "</p>" : "") +
+      "<details><summary>" + esc(s.importRaw) + '</summary><pre class="import-raw">' +
+      esc(String(parsed.rawText || "").slice(0, 6000)) + "</pre></details>" +
+      '<p class="import-actions"><button type="button" class="btn primary" id="impAsNew">' + esc(s.importAsNew) + "</button> " +
+      '<button type="button" class="btn outline" id="impMerge">' + esc(s.importMerge) + "</button> " +
+      '<button type="button" class="btn outline" id="impCancel">' + esc(s.importCancel) + "</button></p>";
+    $("modal").classList.remove("hidden");
+    $("impAsNew").onclick = function () { applyImported(parsed, true); };
+    $("impMerge").onclick = function () {
+      if (window.confirm(s.importMergeConfirm)) applyImported(parsed, false);
+    };
+    $("impCancel").onclick = function () { $("modal").classList.add("hidden"); };
+  }
+  function cloudOcr(file) {
+    var s = t();
+    if (!window.confirm(s.importOcrConsent)) { toast(s.importNoText); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      fetch("/api/ai", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ task: "ocr", lang: store.lang, payload: { dataUrl: reader.result } })
+      }).then(function (r) {
+        if (r.status === 503) { toast(s.aiOff); return null; }
+        if (!r.ok) throw new Error("ocr");
+        return r.json();
+      }).then(function (data) {
+        if (data && data.text) reviewImport(window.CVImporter.parseCVText(data.text), false);
+      }).catch(function () { toast(s.importBad); });
+    };
+    reader.readAsDataURL(file);
+  }
+  function importOldFile(file) {
+    var s = t();
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) { toast(s.importTooBig); return; }
+    toast(s.importReading);
+    var name = (file.name || "").toLowerCase();
+    var done = function (text) {
+      if (!text || String(text).trim().length < 20) { cloudOcr(file); return; }
+      reviewImport(window.CVImporter.parseCVText(text), true);
+    };
+    var fail = function () { toast(s.importBad); };
+    if (/\.json$/.test(name) || file.type === "application/json") {
+      file.text().then(function (text) {
+        try {
+          var data = JSON.parse(text);
+          if (data && data.personal) {
+            var parsed = window.CVImporter.parseCVText("");
+            parsed.data.personal = data.personal || {};
+            parsed.data.summary = data.summary || "";
+            ["experience", "education", "skills", "courses", "languages"].forEach(function (k) {
+              parsed.data[k] = Array.isArray(data[k]) ? data[k] : [];
+            });
+            parsed.rawText = text.slice(0, 6000);
+            parsed.found = ["name", "summary", "experience", "education", "skills"]
+              .filter(function (k) { return k === "name" ? !!parsed.data.personal.name : !!parsed.data[k] && parsed.data[k].length; });
+            parsed.missing = [];
+            reviewImport(parsed, true);
+          } else done(text);
+        } catch (e) { fail(); }
+      }).catch(fail);
+    } else if (/\.txt$/.test(name) || file.type === "text/plain") {
+      file.text().then(done).catch(fail);
+    } else if (/\.docx$/.test(name)) {
+      file.arrayBuffer().then(function (buf) { return window.CVImporter.extractDocx(buf); })
+        .then(done).catch(fail);
+    } else if (/\.pdf$/.test(name) || file.type === "application/pdf") {
+      file.arrayBuffer().then(function (buf) { return window.CVImporter.extractPdf(buf); })
+        .then(done).catch(function () { cloudOcr(file); });
+    } else if (/^image\//.test(file.type)) {
+      window.CVImporter.extractImageLocal(file).then(done).catch(function () { cloudOcr(file); });
+    } else fail();
   }
 
   /* ---------- Export ---------- */
@@ -828,6 +938,9 @@
     $("navCreate").onclick = goEditor; $("heroCreate").onclick = goEditor;
     if ($("ctaStart")) $("ctaStart").onclick = goEditor;
     $("heroTemplates").onclick = function () { goSection("#templatesSection", "bnTemplates"); };
+    $("heroImport").onclick = function () { $("oldCvFile").click(); };
+    $("btnImportOld").onclick = function () { $("oldCvFile").click(); };
+    $("oldCvFile").addEventListener("change", function () { importOldFile($("oldCvFile").files[0]); $("oldCvFile").value = ""; });
     /* Mobile menu: toggles the main nav; closes on link click (via show),
        on outside click, and on Escape. */
     if ($("menuBtn")) $("menuBtn").onclick = function (e) {
@@ -957,5 +1070,5 @@
     if (location.hash === "#editor") openEditor();
   }
   document.addEventListener("DOMContentLoaded", init);
-  window.SeeraCV = { analyze: analyze, keywords: keywords, atsText: atsText, blankCV: blankCV, sampleCV: sampleCV };
+  window.SeeraCV = { analyze: analyze, keywords: keywords, atsText: atsText, blankCV: blankCV, sampleCV: sampleCV, reviewImport: reviewImport };
 })();
