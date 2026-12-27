@@ -1,4 +1,4 @@
-/* Seera CV — main application. All user data stays in this browser (localStorage)
+/* CV Builder — main application. All user data stays in this browser (localStorage)
    unless the user explicitly consents to an AI request via /api/ai. */
 (function () {
   "use strict";
@@ -7,25 +7,29 @@
 
   var I = {
     ar: {
-      dir: "rtl", brand: "سيرة", nav: ["القوالب", "الخطوات", "المميزات", "الأسئلة الشائعة", "تواصل"],
-      create: "أنشئ سيرتي", heroT: "سيرة ذاتية احترافية تفتح لك الأبواب",
-      heroS: "منصة عربية وإنجليزية لإنشاء سير ذاتية بتصاميم عالمية، معاينة مباشرة، تصدير PDF وDOCX، فحص توافق ATS، ومساعد صياغة — مجاناً وبدون حساب.",
-      heroTpl: "تصفح القوالب", points: ["٢٤ قالباً احترافياً", "عربي وإنجليزي RTL/LTR", "بياناتك تبقى على جهازك"],
+      dir: "rtl", brand: "CV Builder", nav: ["القوالب", "الخطوات", "المميزات", "الأسئلة الشائعة", "تواصل"],
+      create: "أنشئ سيرتي", heroT: "أنشئ سيرتك الذاتية الاحترافية بسهولة",
+      heroS: "اختر من تصاميم عصرية متنوعة وخصّصها كما تريد، واحصل على سيرة ذاتية احترافية جاهزة للطباعة والتنزيل — مجاناً وبدون حساب.",
+      heroCreate: "ابدأ الآن مجاناً", heroTpl: "مشاهدة العرض",
+      points: ["٢٤ قالباً احترافياً", "عربي وإنجليزي RTL/LTR", "بياناتك تبقى على جهازك"],
+      ctaT: "السيرة الذاتية المثالية بانقرات قليلة فقط!", ctaStart: "ابدأ الآن",
+      bottomNav: ["الرئيسية", "القوالب", "الأسئلة الشائعة", "تواصل معنا", "حسابي"],
+      menu: "القائمة", tplPrev: "القوالب السابقة", tplNext: "القوالب التالية",
       tplT: "مكتبة القوالب", tplS: "معاينة حية ببيانات مثال موسومة كمثال — اختر قالباً وستنتقل بياناتك إليه دون فقدان أي معلومة.",
       all: "الكل", example: "مثال", useTpl: "استخدم هذا القالب", preview: "معاينة كاملة",
       cats: { formal: "رسمي", admin: "إداري", executive: "تنفيذي وقيادي", academic: "أكاديمي", medical: "طبي وصحي", engineering: "هندسي", tech: "تقني وبرمجي", creative: "إبداعي", graduate: "حديثو التخرج", nophoto: "بدون صورة", ats: "متوافق ATS", bilingual: "عربي/إنجليزي" },
       stepsT: "كيف تعمل المنصة؟",
-      steps: [["املأ معلوماتك", "محرر متعدد الخطوات بحفظ تلقائي: شخصي، خبرات، تعليم، مهارات وأقسام إضافية."],
-              ["اختر التصميم", "بدّل بين ٢٤ قالباً وغيّر الألوان والخطوط مع معاينة مباشرة بحجم A4."],
-              ["حسّن وافحص", "درجة اكتمال، فحص ATS، مقارنة بوصف وظيفي، ومساعد صياغة لا يخترع خبرات."],
-              ["نزّل واطبع", "PDF بطباعة A4 مضبوطة، DOCX قابل للتحرير، ونسخة نصية لأنظمة ATS."]],
+      steps: [["أدخل معلوماتك بسهولة", "محرر متعدد الخطوات بحفظ تلقائي على جهازك: شخصي، خبرات، تعليم، مهارات وأقسام إضافية.", "user"],
+              ["اختر القالب المناسب وقم بتخصيصه", "بدّل بين ٢٤ قالباً وغيّر الألوان والخطوط مع معاينة مباشرة بحجم A4.", "layout"],
+              ["عاين سيرتك الذاتية قبل التحميل", "معاينة حية أثناء الكتابة، مع درجة اكتمال وفحص توافق ATS ومساعد صياغة لا يخترع خبرات.", "eye"],
+              ["حملها أو اطبعها بجودة عالية", "PDF بطباعة A4 مضبوطة، DOCX قابل للتحرير، ونسخة نصية لأنظمة ATS.", "download"]],
       featT: "مميزات المنصة",
-      feats: [["layout", "قوالب ديناميكية حقيقية", "كل قالب نظام تصميم يعرض بياناتك فعلياً، لا صور ثابتة."],
-              ["eye", "معاينة مباشرة A4", "ترى النتيجة أثناء الكتابة، وتطابق الملف النهائي قدر الإمكان."],
-              ["pen", "مساعد صياغة", "ملخص مهني واقتراح مهارات وتحليل اكتمال من بياناتك فقط."],
-              ["target", "فحص ATS", "درجة توافق وكلمات مفتاحية مفقودة مقارنة بالوصف الوظيفي."],
-              ["mail", "خطاب تقديم", "Cover Letter قابل للتحرير والتنزيل من بيانات سيرتك."],
-              ["shield", "خصوصية كاملة", "بياناتك على جهازك؛ لا إرسال لخدمة خارجية دون موافقتك الصريحة."]],
+      feats: [["download", "تحميل وطباعة بجودة عالية", "PDF بطباعة A4 مضبوطة، DOCX قابل للتحرير، ونسخة نصية لأنظمة ATS."],
+              ["sparkles", "مساعد ذكي لتحسين المحتوى", "يقترح ملخصاً مهنياً ومهارات ويحسّن الصياغة من بياناتك فقط، دون اختراع خبرات."],
+              ["shield", "أمان وخصوصية", "بياناتك على جهازك؛ لا إرسال لخدمة خارجية دون موافقتك الصريحة."],
+              ["layout", "تصاميم متنوعة لجميع المجالات", "٢٤ قالباً: رسمي، إداري، طبي، هندسي، تقني، إبداعي وأكاديمي — كلها تعرض بياناتك فعلياً."],
+              ["globe", "دعم متعدد اللغات (العربية والإنجليزية)", "واجهة وقوالب بالعربية RTL والإنجليزية LTR، مع تبديل فوري بينهما."],
+              ["save", "حفظ تلقائي على جهازك", "كل تعديل يُحفظ فوراً في متصفحك، ويمكنك تصدير نسخة JSON احتياطية في أي وقت."]],
       faqT: "الأسئلة الشائعة",
       faq: [["هل المنصة مجانية؟", "نعم، الإنشاء والمعاينة والتصدير مجانية، ولا تحتاج حساباً."],
             ["أين تُحفظ بياناتي؟", "في متصفحك على جهازك فقط. يمكنك تصديرها JSON أو حذفها نهائياً بزر الحذف في التذييل."],
@@ -37,7 +41,7 @@
       cNote: "تُنسخ الرسالة إلى الحافظة لتلصقها في بريدك وترسلها بنفسك.",
       footAbout: "منصة مجانية لإنشاء سير ذاتية احترافية بالعربية والإنجليزية، بخصوصية كاملة على جهازك.",
       privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", wipe: "حذف كل بياناتي المحلية",
-      rights: "© سيرة Seera — صُنعت لتكون عوناً للباحثين عن عمل.",
+      rights: "© CV Builder — صُنعت لتكون عوناً للباحثين عن عمل.",
       myCvs: "سيري الذاتية:", newCv: "+ جديدة", dup: "نسخ", del: "حذف", saved: "✓ حُفظ تلقائياً",
       impJson: "استيراد JSON", expJson: "تصدير JSON", color: "اللون", fontSize: "حجم الخط", photo: "الصورة",
       pdf: "تنزيل PDF / طباعة", docx: "تنزيل DOCX", txt: "نسخة نصية ATS",
@@ -73,25 +77,29 @@
       done: "تم", badJson: "ملف JSON غير صالح.", sampleName: "سارة الأحمد", sampleTitle: "مديرة مشاريع"
     },
     en: {
-      dir: "ltr", brand: "Seera", nav: ["Templates", "How it works", "Features", "FAQ", "Contact"],
-      create: "Create my CV", heroT: "A professional CV that opens doors",
-      heroS: "An Arabic & English platform for world-class CVs: live preview, PDF & DOCX export, ATS check, and a writing assistant — free, no account needed.",
-      heroTpl: "Browse templates", points: ["24 professional templates", "Arabic & English RTL/LTR", "Your data stays on your device"],
+      dir: "ltr", brand: "CV Builder", nav: ["Templates", "How it works", "Features", "FAQ", "Contact"],
+      create: "Create my CV", heroT: "Create your professional CV with ease",
+      heroS: "Choose from a variety of modern designs, customize them your way, and get a professional CV ready to print and download — free, no account needed.",
+      heroCreate: "Start now — free", heroTpl: "View templates",
+      points: ["24 professional templates", "Arabic & English RTL/LTR", "Your data stays on your device"],
+      ctaT: "The perfect CV in just a few clicks!", ctaStart: "Start now",
+      bottomNav: ["Home", "Templates", "FAQ", "Contact", "My account"],
+      menu: "Menu", tplPrev: "Previous templates", tplNext: "Next templates",
       tplT: "Template library", tplS: "Live previews with clearly-labelled sample data — pick a template and your data moves with you, nothing lost.",
       all: "All", example: "Sample", useTpl: "Use this template", preview: "Full preview",
       cats: { formal: "Formal", admin: "Administrative", executive: "Executive", academic: "Academic", medical: "Medical", engineering: "Engineering", tech: "Tech", creative: "Creative", graduate: "Fresh graduates", nophoto: "No photo", ats: "ATS-friendly", bilingual: "Arabic/English" },
       stepsT: "How it works",
-      steps: [["Enter your details", "A multi-step editor with autosave: personal, experience, education, skills and extras."],
-              ["Pick a design", "Switch among 24 templates, colors and fonts with a live A4 preview."],
-              ["Improve & check", "Completeness score, ATS check, job-description match, and an assistant that never invents experience."],
-              ["Download & print", "Print-ready A4 PDF, editable DOCX, and a plain-text ATS version."]],
+      steps: [["Enter your details with ease", "A multi-step editor with autosave on your device: personal, experience, education, skills and extras.", "user"],
+              ["Choose the right template and customize it", "Switch among 24 templates, colors and fonts with a live A4 preview.", "layout"],
+              ["Preview your CV before downloading", "Live preview as you type, with a completeness score, ATS check, and an assistant that never invents experience.", "eye"],
+              ["Download or print it in high quality", "Print-ready A4 PDF, editable DOCX, and a plain-text ATS version.", "download"]],
       featT: "Features",
-      feats: [["layout", "Real dynamic templates", "Every template is a design system rendering your actual data — no static images."],
-              ["eye", "Live A4 preview", "See the result as you type, matching the final file as closely as possible."],
-              ["pen", "Writing assistant", "Professional summary, skill suggestions and completeness analysis from your data only."],
-              ["target", "ATS check", "Compatibility score and missing keywords versus the job description."],
-              ["mail", "Cover letter", "An editable, downloadable cover letter built from your CV data."],
-              ["shield", "Full privacy", "Data lives on your device; nothing is sent anywhere without your explicit consent."]],
+      feats: [["download", "High-quality download & print", "Print-ready A4 PDF, editable DOCX, and a plain-text ATS version."],
+              ["sparkles", "Smart assistant to improve your content", "Suggests a professional summary and skills and polishes wording from your data only — never inventing experience."],
+              ["shield", "Security & privacy", "Your data lives on your device; nothing is sent anywhere without your explicit consent."],
+              ["layout", "Varied designs for every field", "24 templates: formal, administrative, medical, engineering, tech, creative and academic — all rendering your real data."],
+              ["globe", "Multilingual support (Arabic & English)", "Interface and templates in Arabic RTL and English LTR, with instant switching."],
+              ["save", "Autosave on your device", "Every edit is saved instantly in your browser, and you can export a JSON backup anytime."]],
       faqT: "FAQ",
       faq: [["Is it free?", "Yes — creation, preview and export are free, with no account required."],
             ["Where is my data stored?", "In your browser on your device only. Export it as JSON or wipe it permanently from the footer."],
@@ -103,7 +111,7 @@
       cNote: "The message is copied to your clipboard to paste into your email and send yourself.",
       footAbout: "A free platform for professional Arabic & English CVs, with full on-device privacy.",
       privacy: "Privacy policy", terms: "Terms of use", wipe: "Delete all my local data",
-      rights: "© Seera — built to help job seekers.",
+      rights: "© CV Builder — built to help job seekers.",
       myCvs: "My CVs:", newCv: "+ New", dup: "Duplicate", del: "Delete", saved: "✓ Autosaved",
       impJson: "Import JSON", expJson: "Export JSON", color: "Color", fontSize: "Font size", photo: "Photo",
       pdf: "Download PDF / Print", docx: "Download DOCX", txt: "ATS text version",
@@ -194,9 +202,33 @@
     var el = $("toast"); el.textContent = msg; el.classList.remove("hidden");
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.add("hidden"); }, 3200);
   }
+  /* Set a button's label without wiping any SVG icon the markup carries. */
+  function setLabel(el, text) {
+    if (!el) return;
+    var span = el.querySelector("span");
+    if (span) span.textContent = text; else el.textContent = text;
+  }
+  var BN_IDS = ["bnHome", "bnTemplates", "bnFaq", "bnContact", "bnAccount"];
+  function setBottomActive(id) {
+    BN_IDS.forEach(function (b) { var el = $(b); if (el) el.classList.toggle("active", b === id); });
+  }
+  function closeMenu() {
+    var nav = $("mainNav"), btn = $("menuBtn");
+    if (nav) nav.classList.remove("open");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
   function show(view) {
     ["home", "editor", "legal"].forEach(function (v) { $("view-" + v).classList.toggle("hidden", v !== view); });
     window.scrollTo({ top: 0 });
+    closeMenu();
+    setBottomActive(view === "editor" ? "bnAccount" : "bnHome");
+  }
+  /* Home + scroll to a section, marking the matching bottom-nav item. */
+  function goSection(selector, bnId) {
+    show("home");
+    var el = document.querySelector(selector);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+    setBottomActive(bnId);
   }
 
   /* ---------- Home ---------- */
@@ -207,31 +239,46 @@
     pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3.5l3.5 3.5L8 19.5H4.5V16z"/><path d="M14.5 6l3.5 3.5"/></svg>',
     target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg>',
-    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 7.7-7.5 9.5C7.7 19.2 4.5 16.1 4.5 11.5V5.8z"/><path d="M9 11.8l2.2 2.2L15.4 9.8"/></svg>'
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 7.7-7.5 9.5C7.7 19.2 4.5 16.1 4.5 11.5V5.8z"/><path d="M9 11.8l2.2 2.2L15.4 9.8"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>',
+    sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5z"/></svg>',
+    save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11L20.5 8v11A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19v-14A1.5 1.5 0 0 1 5 3.5z"/><path d="M7.5 3.5v5h8v-5M7.5 20.5v-6h9v6"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>'
   };
   function renderHome() {
     var s = t();
     document.documentElement.lang = store.lang;
     document.documentElement.dir = s.dir;
     $("brandName").textContent = s.brand;
-    $("langToggle").textContent = store.lang === "ar" ? "English" : "العربية";
-    $("navCreate").textContent = s.create;
+    /* Label shows the CURRENT language (per the design); clicking switches. */
+    $("langToggle").textContent = store.lang === "ar" ? "🌐 العربية ▾" : "🌐 English ▾";
+    setLabel($("navCreate"), s.create);
+    if ($("menuBtn")) $("menuBtn").setAttribute("aria-label", s.menu);
+    if ($("tplPrev")) $("tplPrev").setAttribute("aria-label", s.tplPrev);
+    if ($("tplNext")) $("tplNext").setAttribute("aria-label", s.tplNext);
     var anchors = ["#templatesSection", "#stepsTitle", "#featuresTitle", "#faqSection", "#contactSection"];
+    var anchorBn = ["bnTemplates", "bnHome", "bnHome", "bnFaq", "bnContact"];
     $("mainNav").innerHTML = s.nav.map(function (n, i) {
-      return '<a href="' + anchors[i] + '" data-anchor="' + anchors[i] + '">' + esc(n) + "</a>";
+      return '<a href="' + anchors[i] + '" data-anchor="' + anchors[i] + '" data-bn="' + anchorBn[i] + '">' + esc(n) + "</a>";
     }).join("");
     Array.prototype.forEach.call($("mainNav").children, function (link) {
       link.onclick = function (e) {
-        e.preventDefault(); show("home");
-        var el = document.querySelector(link.dataset.anchor);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
+        e.preventDefault();
+        goSection(link.dataset.anchor, link.dataset.bn);
       };
     });
     $("heroTitle").textContent = s.heroT; $("heroSub").textContent = s.heroS;
-    $("heroCreate").textContent = s.create; $("heroTemplates").textContent = s.heroTpl;
+    setLabel($("heroCreate"), s.heroCreate); setLabel($("heroTemplates"), s.heroTpl);
     $("heroPoints").innerHTML = s.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
-    var heroTpl = window.CVTemplates.list[23];
-    $("heroPreview").innerHTML = window.CVTemplates.render(sampleCV(store.lang), heroTpl, { lang: store.lang, showPhoto: false });
+    /* Live miniature CV card with clearly-labelled sample data, royal-blue accent. */
+    var heroTpl = window.CVTemplates.list.filter(function (x) { return x.id === "elegant"; })[0] || window.CVTemplates.list[0];
+    $("heroPreview").innerHTML =
+      '<span class="sample-badge" style="position:absolute;top:10px;inset-inline-end:10px;z-index:4;' +
+      "background:linear-gradient(135deg,#e8c766,#c9a227);color:#14337f;padding:.18rem .7rem;border-radius:999px;" +
+      'font-size:.72rem;font-weight:700;box-shadow:0 4px 14px rgba(20,51,127,.35)">' + esc(s.example) + "</span>" +
+      window.CVTemplates.render(sampleCV(store.lang), heroTpl,
+        { lang: store.lang, showPhoto: false, accent: "#1e3a8a", scale: 0.8 });
     $("templatesTitle").textContent = s.tplT; $("templatesSub").textContent = s.tplS;
     var cats = ["all"].concat(window.CVTemplates.categories);
     $("templateFilters").innerHTML = cats.map(function (c) {
@@ -239,7 +286,7 @@
         esc(c === "all" ? s.all : s.cats[c]) + "</button>";
     }).join("");
     Array.prototype.forEach.call($("templateFilters").children, function (b) {
-      b.onclick = function () { store.filter = b.dataset.cat; renderHome(); };
+      b.onclick = function () { store.filter = b.dataset.cat; renderHome(); $("templateGrid").scrollLeft = 0; };
     });
     var sample = sampleCV(store.lang);
     $("templateGrid").innerHTML = window.CVTemplates.list
@@ -258,12 +305,16 @@
     });
     $("stepsTitle").textContent = s.stepsT;
     $("stepsGrid").innerHTML = s.steps.map(function (st, i) {
-      return '<div class="step-card"><div class="num">' + (i + 1) + "</div><h3>" + esc(st[0]) + "</h3><p class='muted'>" + esc(st[1]) + "</p></div>";
+      return '<div class="step-card"><div class="num">' + (i + 1) + '</div><div class="ico step-ico">' +
+        (ICONS[st[2]] || "") + "</div><h3>" + esc(st[0]) + "</h3><p class='muted'>" + esc(st[1]) + "</p></div>";
     }).join("");
     $("featuresTitle").textContent = s.featT;
     $("featuresGrid").innerHTML = s.feats.map(function (f) {
-      return '<div class="feature-card"><div class="ico">' + f[0] + "</div><h3>" + esc(f[1]) + "</h3><p class='muted'>" + esc(f[2]) + "</p></div>";
+      return '<div class="feature-card"><div class="ico">' + (ICONS[f[0]] || "") + "</div><h3>" + esc(f[1]) + "</h3><p class='muted'>" + esc(f[2]) + "</p></div>";
     }).join("");
+    if ($("ctaTitle")) $("ctaTitle").textContent = s.ctaT;
+    setLabel($("ctaStart"), s.ctaStart);
+    BN_IDS.forEach(function (id, i) { setLabel($(id), s.bottomNav[i]); });
     $("faqTitle").textContent = s.faqT;
     $("faqList").innerHTML = s.faq.map(function (q) {
       return '<details class="faq"><summary>' + esc(q[0]) + "</summary><p class='muted'>" + esc(q[1]) + "</p></details>";
@@ -272,7 +323,7 @@
     $("contactName").placeholder = s.cName; $("contactEmail").placeholder = s.cEmail;
     $("contactMsg").placeholder = s.cMsg; $("contactSend").textContent = s.cSend;
     $("contactNote").textContent = s.cNote;
-    $("footBrand").textContent = s.brand + " Seera"; $("footAbout").textContent = s.footAbout;
+    $("footBrand").textContent = s.brand; $("footAbout").textContent = s.footAbout;
     document.querySelector('[data-legal="privacy"]').textContent = s.privacy;
     document.querySelector('[data-legal="terms"]').textContent = s.terms;
     $("wipeData").textContent = s.wipe; $("footRights").textContent = s.rights;
@@ -757,8 +808,8 @@
   function renderLegal(kind) {
     var ar = store.lang === "ar";
     var privacy = ar
-      ? "<h1>سياسة الخصوصية</h1><p>منصة سيرة تحفظ سيرك الذاتية في متصفحك على جهازك فقط (localStorage)، ولا ترسلها إلى أي خادم.</p><ul><li>لا حسابات ولا تتبع ولا إعلانات في هذه النسخة.</li><li>الذكاء الاصطناعي السحابي اختياري: لا يُرسل أي نص إلا بعد موافقتك الصريحة عند كل طلب، ويمر عبر خادم المنصة إلى مزود النموذج دون حفظه لدينا.</li><li>يمكنك تصدير بياناتك JSON أو حذفها نهائياً من زر «حذف كل بياناتي المحلية» في التذييل.</li><li>رسائل التواصل تُنسخ لترسلها من بريدك أنت ولا تُجمع على خادم.</li></ul>"
-      : "<h1>Privacy Policy</h1><p>Seera stores your CVs only in your browser on your device (localStorage) and sends them to no server.</p><ul><li>No accounts, tracking, or ads in this version.</li><li>Cloud AI is optional: no text is sent without your explicit consent on each request, passing through the platform server to the model provider without being stored by us.</li><li>Export your data as JSON or permanently delete it via “Delete all my local data” in the footer.</li><li>Contact messages are copied for you to send from your own email and are not collected on a server.</li></ul>";
+      ? "<h1>سياسة الخصوصية</h1><p>منصة CV Builder تحفظ سيرك الذاتية في متصفحك على جهازك فقط (localStorage)، ولا ترسلها إلى أي خادم.</p><ul><li>لا حسابات ولا تتبع ولا إعلانات في هذه النسخة.</li><li>الذكاء الاصطناعي السحابي اختياري: لا يُرسل أي نص إلا بعد موافقتك الصريحة عند كل طلب، ويمر عبر خادم المنصة إلى مزود النموذج دون حفظه لدينا.</li><li>يمكنك تصدير بياناتك JSON أو حذفها نهائياً من زر «حذف كل بياناتي المحلية» في التذييل.</li><li>رسائل التواصل تُنسخ لترسلها من بريدك أنت ولا تُجمع على خادم.</li></ul>"
+      : "<h1>Privacy Policy</h1><p>CV Builder stores your CVs only in your browser on your device (localStorage) and sends them to no server.</p><ul><li>No accounts, tracking, or ads in this version.</li><li>Cloud AI is optional: no text is sent without your explicit consent on each request, passing through the platform server to the model provider without being stored by us.</li><li>Export your data as JSON or permanently delete it via “Delete all my local data” in the footer.</li><li>Contact messages are copied for you to send from your own email and are not collected on a server.</li></ul>";
     var terms = ar
       ? "<h1>شروط الاستخدام</h1><ul><li>المنصة مجانية للاستخدام الشخصي والمهني في إنشاء السير الذاتية.</li><li>أنت مسؤول عن صحة المعلومات التي تدخلها؛ المساعد لا يخترع خبرات ولا يضمن التوظيف.</li><li>القوالب للاستخدام في سيرتك الخاصة، لا لإعادة بيعها كمنتج قوالب.</li><li>قد تتغير الميزات مع تطوير المنصة، وتبقى بياناتك المحلية ملكك.</li></ul>"
       : "<h1>Terms of Use</h1><ul><li>The platform is free for personal and professional CV creation.</li><li>You are responsible for the accuracy of your information; the assistant invents no experience and guarantees no job.</li><li>Templates are for your own CV, not for resale as a template product.</li><li>Features may evolve; your local data remains yours.</li></ul>";
@@ -775,7 +826,59 @@
     };
     var goEditor = function () { openEditor(); };
     $("navCreate").onclick = goEditor; $("heroCreate").onclick = goEditor;
-    $("heroTemplates").onclick = function () { $("templatesSection").scrollIntoView({ behavior: "smooth" }); };
+    if ($("ctaStart")) $("ctaStart").onclick = goEditor;
+    $("heroTemplates").onclick = function () { goSection("#templatesSection", "bnTemplates"); };
+    /* Mobile menu: toggles the main nav; closes on link click (via show),
+       on outside click, and on Escape. */
+    if ($("menuBtn")) $("menuBtn").onclick = function (e) {
+      e.stopPropagation();
+      var open = $("mainNav").classList.toggle("open");
+      $("menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    document.addEventListener("click", function (e) {
+      var nav = $("mainNav");
+      if (nav && nav.classList.contains("open") && !nav.contains(e.target) &&
+          (!$("menuBtn") || !$("menuBtn").contains(e.target))) closeMenu();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+    /* Template carousel arrows: smooth horizontal scroll of the grid.
+       In RTL the "next" direction is negative scrollLeft. */
+    function scrollTemplates(dir) {
+      var grid = $("templateGrid"); if (!grid) return;
+      var amount = Math.max(280, grid.clientWidth * 0.8);
+      var sign = (store.lang === "ar" ? -1 : 1) * dir;
+      grid.scrollBy({ left: sign * amount, behavior: "smooth" });
+    }
+    if ($("tplPrev")) $("tplPrev").onclick = function () { scrollTemplates(-1); };
+    if ($("tplNext")) $("tplNext").onclick = function () { scrollTemplates(1); };
+    /* Mobile bottom navigation. */
+    if ($("bnHome")) $("bnHome").onclick = function () {
+      show("home"); window.scrollTo({ top: 0, behavior: "smooth" }); setBottomActive("bnHome");
+    };
+    if ($("bnTemplates")) $("bnTemplates").onclick = function () { goSection("#templatesSection", "bnTemplates"); };
+    if ($("bnFaq")) $("bnFaq").onclick = function () { goSection("#faqSection", "bnFaq"); };
+    if ($("bnContact")) $("bnContact").onclick = function () { goSection("#contactSection", "bnContact"); };
+    if ($("bnAccount")) $("bnAccount").onclick = goEditor;
+    /* Scroll-spy: keep the bottom-nav active item in sync while scrolling home. */
+    var spyTick = false;
+    window.addEventListener("scroll", function () {
+      if (spyTick) return; spyTick = true;
+      window.requestAnimationFrame(function () {
+        spyTick = false;
+        if ($("view-home").classList.contains("hidden")) return;
+        var line = window.scrollY + window.innerHeight * 0.35, current = "bnHome";
+        [["#templatesSection", "bnTemplates"], ["#faqSection", "bnFaq"], ["#contactSection", "bnContact"]]
+          .forEach(function (pair) {
+            var el = document.querySelector(pair[0]);
+            if (el && el.getBoundingClientRect().top + window.scrollY <= line) current = pair[1];
+          });
+        var contact = $("contactSection");
+        if (contact && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80 &&
+            contact.getBoundingClientRect().top < window.innerHeight) current = "bnContact";
+        setBottomActive(current);
+      });
+    }, { passive: true });
+    setBottomActive("bnHome");
     $("modalClose").onclick = function () { $("modal").classList.add("hidden"); };
     $("modal").addEventListener("click", function (e) { if (e.target === $("modal")) $("modal").classList.add("hidden"); });
     document.querySelectorAll("[data-legal]").forEach(function (a) {
@@ -788,7 +891,7 @@
     };
     $("contactForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var text = "Seera CV — " + $("contactName").value + "\n" + $("contactMsg").value + "\n\n" + $("contactEmail").value;
+      var text = "CV Builder — " + $("contactName").value + "\n" + $("contactMsg").value + "\n\n" + $("contactEmail").value;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { toast(t().done); },
           function () { toast(text.slice(0, 60)); });
