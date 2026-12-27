@@ -70,7 +70,7 @@
       proposal: "مقترح — راجعه قبل التطبيق:", accept: "قبول وتطبيق", reject: "رفض",
       coverT: "خطاب التقديم Cover Letter", coverGen: "أنشئ خطاباً من بياناتي", coverDl: "تنزيل الخطاب",
       importT: "استيراد سيرة قديمة", importHint: "ارفع سيرتك القديمة صورة أو PDF أو DOCX أو TXT أو JSON، وسنقرأها ونحوّلها إلى شكل جديد. ملفات DOCX وTXT وJSON وPDF ذو النص المضمّن تُقرأ على جهازك محلياً ولا تغادره. الصورة وPDF الممسوح يُقرآن ضوئياً على جهازك نفسه مجاناً بالعربية والإنجليزية (قد يستغرق التحميل الأول لحظات)، ولا يُرسل شيء لأي خدمة خارجية إلا بموافقتك الصريحة كخيار إضافي. الاستخراج تقريبي وستعاين كل شيء قبل الاعتماد.",
-      importBtn: "استخرج الحقول", imported: "تم الاستخراج، راجع الحقول وعدّلها.",
+      importBtn: "اقرأ وحوّل إلى سيرة جديدة", imported: "قُرئت سيرتك وكُتبت بياناتها في سيرة جديدة — اختر صيغتها فقط.",
       importOld: "📥 استيراد سيرة قديمة", importPick: "اختر ملف سيرتك القديمة",
       importReading: "جارٍ قراءة الملف على جهازك…", importReviewT: "مراجعة ما استُخرج من سيرتك القديمة",
       importFound: "استُخرج بنجاح:", importMissing: "لم يُعرف بعد (تعبّئه يدوياً):",
@@ -82,6 +82,9 @@
       importOcrLocal: "جارٍ القراءة الضوئية على جهازك…", importOcrLoad: "جارٍ تجهيز قارئ النصوص على جهازك (مرة واحدة)…",
       importOcrConsent: "تعذّرت القراءة على جهازك. هل توافق على إرسال الملف إلى خدمة ذكاء اصطناعي خارجية كمحاولة إضافية؟",
       importTooBig: "الملف أكبر من ١٠ ميغابايت.", importBad: "تعذّرت قراءة هذا الملف. جرّب صيغة أخرى أو الصق النص.",
+      importReadyT: "سيرتك جاهزة — اختر صيغتها فقط", importReadySub: "كُتبت البيانات المستخرجة من ملفك فقط في سيرة جديدة، وسيرتك السابقة لم تُمسّ. انقر أي قالب لتراها به فوراً، ثم نزّلها.",
+      importNeedManual: "يحتاج إكمالاً يدوياً في المحرر:", importAllFound: "استُخرجت الحقول الأساسية كلها.",
+      importEdit: "تعديل البيانات في المحرر", importChosen: "الصيغة المختارة:",
       fieldNames: { name: "الاسم", title: "المسمى الوظيفي", email: "البريد", phone: "الهاتف", summary: "الملخص", experience: "الخبرات", education: "التعليم", skills: "المهارات", languages: "اللغات", courses: "الدورات" },
       consent: "سيُرسل النص المحدد إلى خدمة ذكاء اصطناعي خارجية لمعالجته. هل توافق؟",
       aiOff: "الذكاء الاصطناعي السحابي غير مفعّل على هذه النسخة بعد. المساعد المحلي يعمل كاملاً.",
@@ -151,8 +154,8 @@
       aiSummary: "AI summary", aiImprove: "AI improvement", aiTranslate: "Translate summary",
       proposal: "Suggestion — review before applying:", accept: "Accept & apply", reject: "Reject",
       coverT: "Cover letter", coverGen: "Generate from my data", coverDl: "Download letter",
-      importT: "Import an old CV", importHint: "Upload your old CV as an image, PDF, DOCX, TXT or JSON and we will read it into a new design. DOCX, TXT, JSON and text-based PDFs are read locally on your device and never leave it. Images and scanned PDFs are OCR-read free on your own device in Arabic and English (first load may take a moment); nothing is sent anywhere unless you explicitly consent to the optional cloud path. Extraction is approximate and you review everything before applying.",
-      importBtn: "Extract fields", imported: "Extraction done — please review and edit the fields.",
+      importT: "Import an old CV", importHint: "Upload your old CV as an image, PDF, DOCX, TXT or JSON and we will read it into a new design. DOCX, TXT, JSON and text-based PDFs are read locally on your device and never leave it. Images and scanned PDFs are OCR-read free on your own device in Arabic and English (first load may take a moment); nothing is sent anywhere unless you explicitly consent to the optional cloud path. Only extracted data is written into a new CV; anything not found stays empty for you to complete in the editor.",
+      importBtn: "Read & convert to a new CV", imported: "Your CV was read into a new CV — just choose its format.",
       importOld: "📥 Import old CV", importPick: "Choose your old CV file",
       importReading: "Reading the file on your device…", importReviewT: "Review what was extracted from your old CV",
       importFound: "Extracted:", importMissing: "Not recognised yet (fill manually):",
@@ -164,6 +167,9 @@
       importOcrLocal: "Reading text on your device…", importOcrLoad: "Preparing the on-device text reader (one time)…",
       importOcrConsent: "On-device reading failed. Agree to send the file to an external AI service as an extra attempt?",
       importTooBig: "File is larger than 10 MB.", importBad: "Could not read this file. Try another format or paste the text.",
+      importReadyT: "Your CV is ready — just choose its format", importReadySub: "Only the data extracted from your file was written into a new CV; your previous CV was untouched. Tap any template to see it instantly, then download.",
+      importNeedManual: "Needs manual completion in the editor:", importAllFound: "All core fields were extracted.",
+      importEdit: "Edit the data in the editor", importChosen: "Chosen format:",
       fieldNames: { name: "Name", title: "Job title", email: "Email", phone: "Phone", summary: "Summary", experience: "Experience", education: "Education", skills: "Skills", languages: "Languages", courses: "Courses" },
       consent: "The selected text will be sent to an external AI service for processing. Do you agree?",
       aiOff: "Cloud AI is not enabled on this deployment yet. The local assistant works fully.",
@@ -770,49 +776,82 @@
       "I would welcome the chance to discuss how I can contribute to your team.\n\nKind regards,\n" +
       (p.name || "[Name]") + "\n" + [p.phone, p.email].filter(Boolean).join(" · ");
   }
-  /* ---------- Old-CV import: local extraction + review before applying ---------- */
-  function applyImported(parsed, asNew) {
+  /* ---------- Old-CV import: read -> write extracted data into a NEW CV ->
+     user only chooses the format and sees it ready. No review gate, no merge,
+     previous CVs untouched, nothing invented (missing stays empty). ---------- */
+  function applyImported(parsed) {
     var d = parsed.data;
-    var target;
-    if (asNew) {
-      target = blankCV();
-      target.template = cv().template; target.accent = cv().accent;
-      store.cvs.push(target); store.activeId = target.id;
-    } else target = cv();
+    var target = blankCV();
+    target.template = cv().template; target.accent = cv().accent;
     Object.keys(d.personal).forEach(function (k) { if (d.personal[k]) target.personal[k] = d.personal[k]; });
     if (d.summary) target.summary = d.summary;
     ["experience", "education", "skills", "courses", "languages"].forEach(function (k) {
-      if (d[k] && d[k].length) target[k] = asNew ? d[k] : target[k].concat(d[k]);
+      if (d[k] && d[k].length) target[k] = d[k];
     });
     if (target.personal.name) target.name = target.personal.name;
-    store.step = 0; save();
-    $("modal").classList.add("hidden");
-    openEditor(); toast(t().imported);
+    store.cvs.push(target); store.activeId = target.id; store.step = 0;
+    save();
+    return target;
+  }
+  function showImportedReady(parsed, localOnly) {
+    var s = t(), c = cv();
+    var names = function (arr) {
+      return arr.map(function (k) { return s.fieldNames[k] || k; }).join(store.lang === "ar" ? "، " : ", ");
+    };
+    var thumbs = window.CVTemplates.list.map(function (tpl) {
+      return '<button type="button" class="ready-tpl' + (tpl.id === c.template ? " selected" : "") +
+        '" data-ready-tpl="' + tpl.id + '" aria-label="' + esc(tplName(tpl)) + '">' +
+        '<span class="ready-thumb">' + window.CVTemplates.render(c, tpl, { lang: store.lang, showPhoto: false }) + "</span>" +
+        "<strong>" + esc(tplName(tpl)) + "</strong>" +
+        (tpl.ats ? '<span class="badge ats">ATS ✓</span>' : "") + "</button>";
+    }).join("");
+    $("modalBody").innerHTML = "<h2>" + esc(s.importReadyT) + "</h2>" +
+      '<p class="muted">' + esc(s.importReadySub) + "</p>" +
+      (parsed.missing && parsed.missing.length
+        ? '<p class="import-note">⚠ ' + esc(s.importNeedManual) + " " + esc(names(parsed.missing)) + "</p>"
+        : '<p class="import-note">✓ ' + esc(s.importAllFound) + "</p>") +
+      (localOnly ? '<p class="muted small">🔒 ' + esc(s.importPrivacy) + "</p>" : "") +
+      '<div class="ready-strip" id="readyStrip">' + thumbs + "</div>" +
+      '<p class="import-preview">' + esc(s.importChosen) + ' <span id="readyChosen"></span></p>' +
+      '<div class="preview-scroll ready-preview"><div id="readyPreview"></div></div>' +
+      '<p class="import-actions">' +
+      '<button type="button" class="btn primary" id="readyPdf">' + esc(s.pdf) + "</button> " +
+      '<button type="button" class="btn outline" id="readyDocx">' + esc(s.docx) + "</button> " +
+      '<button type="button" class="btn outline" id="readyEdit">' + esc(s.importEdit) + "</button></p>";
+    $("modal").classList.remove("hidden");
+    function paintReady() {
+      var tpl = currentTpl();
+      $("readyChosen").textContent = tplName(tpl);
+      $("readyPreview").innerHTML = window.CVTemplates.render(cv(), tpl, {
+        lang: store.lang, showPhoto: cv().showPhoto, accent: cv().accent || undefined,
+        font: cv().font === "system" ? "" : cv().font, scale: (cv().scale || 100) / 100
+      });
+      Array.prototype.forEach.call($("readyStrip").children, function (b) {
+        b.classList.toggle("selected", b.dataset.readyTpl === cv().template);
+      });
+    }
+    Array.prototype.forEach.call($("readyStrip").children, function (b) {
+      b.onclick = function () {
+        cv().template = b.dataset.readyTpl; cv().accent = ""; save(); paintReady();
+      };
+    });
+    $("readyEdit").onclick = function () { $("modal").classList.add("hidden"); openEditor(); };
+    $("readyDocx").onclick = function () {
+      if (window.CVDocx && window.CVDocx.generate) download(window.CVDocx.generate(cv(), store.lang), "cv.docx");
+    };
+    $("readyPdf").onclick = function () {
+      $("modal").classList.add("hidden"); openEditor();
+      setTimeout(function () { window.print(); }, 350);
+    };
+    paintReady();
+    var sel = $("readyStrip").querySelector(".selected");
+    if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest", inline: "center" });
   }
   function reviewImport(parsed, localOnly) {
-    var s = t();
-    if (!parsed || !parsed.found.length) { toast(s.importBad); return; }
-    var names = function (arr) {
-      return arr.map(function (k) { return s.fieldNames[k] || k; }).join(store.lang === "ar" ? "، " : ", ") || "—";
-    };
-    var d = parsed.data;
-    var preview = [d.personal.name, d.personal.title, d.personal.email, d.personal.phone].filter(Boolean).join(" · ");
-    $("modalBody").innerHTML = "<h2>" + esc(s.importReviewT) + "</h2>" +
-      (preview ? '<p class="import-preview">' + esc(preview) + "</p>" : "") +
-      "<p><strong>" + esc(s.importFound) + "</strong> " + esc(names(parsed.found)) + "</p>" +
-      "<p><strong>" + esc(s.importMissing) + "</strong> " + esc(names(parsed.missing)) + "</p>" +
-      (localOnly ? '<p class="muted small">🔒 ' + esc(s.importPrivacy) + "</p>" : "") +
-      "<details><summary>" + esc(s.importRaw) + '</summary><pre class="import-raw">' +
-      esc(String(parsed.rawText || "").slice(0, 6000)) + "</pre></details>" +
-      '<p class="import-actions"><button type="button" class="btn primary" id="impAsNew">' + esc(s.importAsNew) + "</button> " +
-      '<button type="button" class="btn outline" id="impMerge">' + esc(s.importMerge) + "</button> " +
-      '<button type="button" class="btn outline" id="impCancel">' + esc(s.importCancel) + "</button></p>";
-    $("modal").classList.remove("hidden");
-    $("impAsNew").onclick = function () { applyImported(parsed, true); };
-    $("impMerge").onclick = function () {
-      if (window.confirm(s.importMergeConfirm)) applyImported(parsed, false);
-    };
-    $("impCancel").onclick = function () { $("modal").classList.add("hidden"); };
+    if (!parsed || !parsed.found.length) { toast(t().importBad); return; }
+    applyImported(parsed);
+    toast(t().imported);
+    showImportedReady(parsed, localOnly);
   }
   function localOcr(file, isPdf) {
     var s = t();

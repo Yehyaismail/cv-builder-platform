@@ -475,3 +475,14 @@ input:focus,select:focus,textarea:focus{border-color:#1550c8;box-shadow:0 0 0 3p
 .import-preview{font-weight:700;color:var(--brand2)}
 .import-raw{white-space:pre-wrap;word-break:break-word;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:1rem;max-height:260px;overflow:auto;font-family:inherit;font-size:.85rem;line-height:1.7}
 .import-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+
+/* Import ready screen: choose format only, CV shown ready */
+.import-note{background:#fff8e6;border:1.5px solid #ecd9a0;color:#7a5c00;border-radius:14px;padding:.7rem 1rem;font-size:.9rem}
+.ready-strip{display:flex;gap:.8rem;overflow-x:auto;padding:.4rem .2rem 1rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.ready-tpl{flex:0 0 148px;scroll-snap-align:start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:.5rem;cursor:pointer;display:flex;flex-direction:column;gap:.45rem;align-items:center;font:inherit;color:var(--ink2)}
+.ready-tpl strong{font-size:.82rem;line-height:1.35;text-align:center}
+.ready-tpl.selected{border-color:var(--brand,#0b3fa8);box-shadow:0 8px 22px rgba(11,63,168,.22)}
+.ready-thumb{display:block;width:132px;height:186px;overflow:hidden;border-radius:8px;border:1px solid var(--line);pointer-events:none;position:relative;background:#fff}
+.ready-thumb .cv-page{width:794px;min-height:1123px;transform:scale(.166);transform-origin:top left;box-shadow:none}
+[dir=rtl] .ready-thumb .cv-page{transform-origin:top right}
+.ready-preview{max-height:62vh;margin-top:.6rem}
