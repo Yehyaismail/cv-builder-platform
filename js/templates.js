@@ -48,18 +48,28 @@
     en: { summary: "Professional Summary", experience: "Work Experience", education: "Education", skills: "Skills", courses: "Courses & Certifications", languages: "Languages", projects: "Projects", volunteer: "Volunteering", awards: "Awards & Honors", achievements: "Achievements", publications: "Publications", memberships: "Professional Memberships", licenses: "Licenses", interests: "Interests", references: "References", present: "Present" }
   };
 
+  var ICO = {
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
+  };
   function contact(cv) {
     var p = cv.personal || {}, out = [];
-    [p.phone, p.email, [p.city, p.country].filter(Boolean).join("، ")].forEach(function (v) { if (v) out.push("<span>" + esc(v) + "</span>"); });
-    [["LinkedIn", p.linkedin], ["GitHub", p.github], ["Web", p.website]].forEach(function (pair) {
-      var u = safeUrl(pair[1]); if (u) out.push('<span>' + pair[0] + ': <a href="' + u + '">' + esc(pair[1]) + "</a></span>");
+    [[ICO.phone, p.phone], [ICO.mail, p.email], [ICO.pin, [p.city, p.country].filter(Boolean).join("، ")]].forEach(function (pair) {
+      if (pair[1]) out.push('<span class="cv-ci"><i>' + pair[0] + "</i>" + esc(pair[1]) + "</span>");
+    });
+    [[p.linkedin], [p.github], [p.website]].forEach(function (pair) {
+      var u = safeUrl(pair[0]); if (u) out.push('<span class="cv-ci"><i>' + ICO.link + '</i><a href="' + u + '">' + esc(pair[0]) + "</a></span>");
     });
     return out.length ? '<div class="cv-contact">' + out.join("") + "</div>" : "";
   }
   function head(cv, opts) {
     var p = cv.personal || {};
+    var initials = String(p.name || "").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("");
     var photo = (opts.showPhoto && p.photo && /^data:image\//.test(p.photo))
-      ? '<img class="cv-photo" alt="" src="' + p.photo + '">' : "";
+      ? '<img class="cv-photo" alt="" src="' + p.photo + '">'
+      : (opts.showPhoto && initials ? '<span class="cv-photo cv-mono" aria-hidden="true">' + esc(initials) + "</span>" : "");
     return '<div class="cv-head">' + photo + "<div><h1>" + esc(p.name || "—") + "</h1>" +
       (p.title ? '<div class="cv-title">' + esc(p.title) + "</div>" : "") + contact(cv) + "</div></div>";
   }
@@ -81,15 +91,18 @@
     if (on("summary") && want("summary") && cv.summary) h += sec(l.summary, "<p>" + esc(cv.summary) + "</p>");
     if (on("experience") && want("experience") && (cv.experience || []).length) {
       h += sec(l.experience, cv.experience.map(function (e) {
-        return '<div class="cv-item"><h3>' + esc(e.role || "") + (e.company ? " — " + esc(e.company) : "") + "</h3>" +
-          '<div class="cv-meta">' + esc([e.location, dated(e.start, e.end, l.present)].filter(Boolean).join(" · ")) + "</div>" +
+        var dt = dated(e.start, e.end, l.present);
+        return '<div class="cv-item"><div class="cv-item-head"><h3>' + esc(e.role || "") + "</h3>" +
+          (dt ? '<span class="cv-date">' + esc(dt) + "</span>" : "") + "</div>" +
+          '<div class="cv-org">' + esc([e.company, e.location].filter(Boolean).join(" · ")) + "</div>" +
           bullets(e.desc) + bullets(e.achievements) + "</div>";
       }).join(""));
     }
     if (on("education") && want("education") && (cv.education || []).length) {
       h += sec(l.education, cv.education.map(function (e) {
-        return '<div class="cv-item"><h3>' + esc([e.degree, e.field].filter(Boolean).join(" — ")) + "</h3>" +
-          '<div class="cv-meta">' + esc([e.school, e.year, e.gpa].filter(Boolean).join(" · ")) + "</div></div>";
+        return '<div class="cv-item"><div class="cv-item-head"><h3>' + esc([e.degree, e.field].filter(Boolean).join(" — ")) + "</h3>" +
+          (e.year ? '<span class="cv-date">' + esc(e.year) + "</span>" : "") + "</div>" +
+          '<div class="cv-org">' + esc([e.school, e.gpa].filter(Boolean).join(" · ")) + "</div></div>";
       }).join(""));
     }
     if (on("skills") && want("skills") && (cv.skills || []).length) {
