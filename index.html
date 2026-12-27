@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سيرة | Seera — منصة إنشاء السير الذاتية الاحترافية</title>
+<meta name="description" content="أنشئ سيرة ذاتية احترافية بالعربية والإنجليزية: قوالب متعددة، معاينة مباشرة A4، تصدير PDF وDOCX، فحص ATS، ومساعد صياغة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d28d9'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">S</span><span id="brandName">سيرة</span><small>Seera CV</small></a>
+  <nav class="mainnav" id="mainNav"></nav>
+  <div class="top-actions">
+    <button class="btn ghost" id="langToggle" type="button">English</button>
+    <button class="btn primary" id="navCreate" type="button"></button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-text">
+        <h1 id="heroTitle"></h1>
+        <p id="heroSub"></p>
+        <div class="hero-cta">
+          <button class="btn primary big" id="heroCreate" type="button"></button>
+          <button class="btn outline big" id="heroTemplates" type="button"></button>
+        </div>
+        <ul class="hero-points" id="heroPoints"></ul>
+      </div>
+      <div class="hero-preview" id="heroPreview" aria-hidden="true"></div>
+    </div>
+
+    <section class="block" id="templatesSection">
+      <h2 id="templatesTitle"></h2>
+      <p class="muted" id="templatesSub"></p>
+      <div class="filters" id="templateFilters"></div>
+      <div class="template-grid" id="templateGrid"></div>
+    </section>
+
+    <section class="block">
+      <h2 id="stepsTitle"></h2>
+      <div class="steps" id="stepsGrid"></div>
+    </section>
+
+    <section class="block">
+      <h2 id="featuresTitle"></h2>
+      <div class="features" id="featuresGrid"></div>
+    </section>
+
+    <section class="block" id="faqSection">
+      <h2 id="faqTitle"></h2>
+      <div id="faqList"></div>
+    </section>
+
+    <section class="block" id="contactSection">
+      <h2 id="contactTitle"></h2>
+      <p class="muted" id="contactSub"></p>
+      <form id="contactForm" class="contact-form">
+        <input id="contactName" required maxlength="80">
+        <input id="contactEmail" type="email" required maxlength="120">
+        <textarea id="contactMsg" required maxlength="2000" rows="4"></textarea>
+        <button class="btn primary" type="submit" id="contactSend"></button>
+        <p class="muted small" id="contactNote"></p>
+      </form>
+    </section>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="view-editor" class="view hidden">
+    <div class="editor-head">
+      <div class="cv-switcher">
+        <label id="myCvsLabel"></label>
+        <select id="cvSelect"></select>
+        <button class="btn small" id="cvNew" type="button"></button>
+        <button class="btn small" id="cvDuplicate" type="button"></button>
+        <button class="btn small danger" id="cvDelete" type="button"></button>
+      </div>
+      <div class="editor-actions">
+        <span class="saved-note" id="savedNote"></span>
+        <button class="btn small" id="btnImportJson" type="button"></button>
+        <button class="btn small" id="btnExportJson" type="button"></button>
+        <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+      </div>
+    </div>
+
+    <div class="editor-layout">
+      <div class="editor-pane">
+        <ol class="stepper" id="stepper"></ol>
+        <div id="stepBody"></div>
+        <div class="step-nav">
+          <button class="btn outline" id="stepPrev" type="button"></button>
+          <button class="btn primary" id="stepNext" type="button"></button>
+        </div>
+      </div>
+
+      <div class="preview-pane">
+        <div class="preview-toolbar">
+          <select id="tplSelect" aria-label="Template"></select>
+          <label class="tool"><span id="colorLabel"></span><input type="color" id="accentColor" value="#6d28d9"></label>
+          <select id="fontSelect" aria-label="Font">
+            <option value="system">System</option>
+            <option value="serif">Serif</option>
+            <option value="rounded">Rounded</option>
+          </select>
+          <label class="tool"><span id="fontSizeLabel"></span>
+            <input type="range" id="fontScale" min="85" max="115" value="100">
+          </label>
+          <label class="tool check"><input type="checkbox" id="showPhoto" checked><span id="photoLabel"></span></label>
+        </div>
+        <div class="preview-scroll"><div id="cvPreview"></div></div>
+        <div class="export-bar">
+          <button class="btn primary" id="btnPdf" type="button"></button>
+          <button class="btn outline" id="btnDocx" type="button"></button>
+          <button class="btn outline" id="btnTxt" type="button"></button>
+        </div>
+        <div class="tools-box" id="toolsBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGAL -->
+  <section id="view-legal" class="view hidden"><div class="legal" id="legalBody"></div></section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div><strong id="footBrand"></strong><p class="muted small" id="footAbout"></p></div>
+    <div>
+      <a href="#privacy" data-legal="privacy" class="foot-link"></a>
+      <a href="#terms" data-legal="terms" class="foot-link"></a>
+      <button class="foot-link as-btn" id="wipeData" type="button"></button>
+    </div>
+  </div>
+  <p class="muted small" id="footRights"></p>
+</footer>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/templates.js"></script>
+<script src="js/docx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
