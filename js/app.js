@@ -85,6 +85,16 @@
       importReadyT: "سيرتك جاهزة — اختر صيغتها فقط", importReadySub: "كُتبت البيانات المستخرجة من ملفك فقط في سيرة جديدة، وسيرتك السابقة لم تُمسّ. انقر أي قالب لتراها به فوراً، ثم نزّلها.",
       importNeedManual: "يحتاج إكمالاً يدوياً في المحرر:", importAllFound: "استُخرجت الحقول الأساسية كلها.",
       importEdit: "تعديل البيانات في المحرر", importChosen: "الصيغة المختارة:",
+      importWorking: "جارٍ قراءة سيرتك على جهازك", importWorkingSub: "أول مرة قد يستغرق تجهيز قارئ النصوص بعض الوقت حسب اتصالك، ثم تصير القراءة أسرع. لا تغلق الصفحة.",
+      importStagePrepare: "تجهيز الصورة…", importStageLoad: "تحميل قارئ النصوص (مرة واحدة)…", importStageRead: "قراءة النص من الصورة…", importStagePage: "قراءة صفحات الملف…",
+      importFailT: "تعذّرت قراءة الملف", importRetry: "إعادة المحاولة", importCloudTry: "تجربة القراءة السحابية (بموافقتي)", importPasteInstead: "لصق النص يدوياً بدلاً من ذلك",
+      importErrHeic: "هذه الصورة بصيغة HEIC ولم يستطع متصفحك فتحها. التقط لقطة شاشة للسيرة وارفعها، أو حوّل الصورة إلى JPG ثم أعد المحاولة.",
+      importErrDecode: "لم نستطع فتح هذه الصورة. جرّب صورة JPG أو PNG واضحة، أو التقط لقطة شاشة للسيرة وارفعها.",
+      importErrLib: "تعذّر تحميل قارئ النصوص، غالباً بسبب الاتصال. تحقق من الإنترنت ثم أعد المحاولة.",
+      importErrTimeout: "استغرقت القراءة وقتاً طويلاً وتوقفت. جرّب صورة أصغر أو أوضح واتصالاً أقوى، ثم أعد المحاولة.",
+      importErrEmpty: "قُرئت الصورة لكن لم يظهر فيها نص واضح. قرّب الصورة من السيرة بإضاءة جيدة دون ميلان، ثم أعد المحاولة.",
+      importErrGeneric: "حدث خطأ أثناء القراءة على جهازك. أعد المحاولة، وإن تكرر جرّب صيغة ملف أخرى أو الصق النص.",
+      importRawOnly: "قُرئ النص لكن لم نتعرف على حقوله تلقائياً، فوضعناه في الملخص لتعدّله في المحرر. النص المقروء كاملاً أسفل المعاينة.",
       fieldNames: { name: "الاسم", title: "المسمى الوظيفي", email: "البريد", phone: "الهاتف", summary: "الملخص", experience: "الخبرات", education: "التعليم", skills: "المهارات", languages: "اللغات", courses: "الدورات" },
       consent: "سيُرسل النص المحدد إلى خدمة ذكاء اصطناعي خارجية لمعالجته. هل توافق؟",
       aiOff: "الذكاء الاصطناعي السحابي غير مفعّل على هذه النسخة بعد. المساعد المحلي يعمل كاملاً.",
@@ -170,6 +180,16 @@
       importReadyT: "Your CV is ready — just choose its format", importReadySub: "Only the data extracted from your file was written into a new CV; your previous CV was untouched. Tap any template to see it instantly, then download.",
       importNeedManual: "Needs manual completion in the editor:", importAllFound: "All core fields were extracted.",
       importEdit: "Edit the data in the editor", importChosen: "Chosen format:",
+      importWorking: "Reading your CV on your device", importWorkingSub: "The first time, preparing the text reader may take a while depending on your connection; later reads are faster. Keep this page open.",
+      importStagePrepare: "Preparing the image…", importStageLoad: "Loading the text reader (one time)…", importStageRead: "Reading text from the image…", importStagePage: "Reading the file pages…",
+      importFailT: "Could not read the file", importRetry: "Try again", importCloudTry: "Try cloud reading (with my consent)", importPasteInstead: "Paste the text manually instead",
+      importErrHeic: "This image is HEIC and your browser could not open it. Take a screenshot of the CV and upload that, or convert the image to JPG and retry.",
+      importErrDecode: "We could not open this image. Try a clear JPG or PNG, or upload a screenshot of the CV.",
+      importErrLib: "The text reader could not load, most likely a connection issue. Check your internet and retry.",
+      importErrTimeout: "Reading took too long and stopped. Try a smaller or clearer image on a stronger connection, then retry.",
+      importErrEmpty: "The image was read but no clear text was found. Move closer with good light and no tilt, then retry.",
+      importErrGeneric: "Something went wrong while reading on your device. Retry, and if it repeats try another file format or paste the text.",
+      importRawOnly: "Text was read but its fields were not recognised automatically, so we placed it in the summary for you to edit. The full read text is below the preview.",
       fieldNames: { name: "Name", title: "Job title", email: "Email", phone: "Phone", summary: "Summary", experience: "Experience", education: "Education", skills: "Skills", languages: "Languages", courses: "Courses" },
       consent: "The selected text will be sent to an external AI service for processing. Do you agree?",
       aiOff: "Cloud AI is not enabled on this deployment yet. The local assistant works fully.",
@@ -810,6 +830,7 @@
       (parsed.missing && parsed.missing.length
         ? '<p class="import-note">⚠ ' + esc(s.importNeedManual) + " " + esc(names(parsed.missing)) + "</p>"
         : '<p class="import-note">✓ ' + esc(s.importAllFound) + "</p>") +
+      (parsed.rawOnly ? '<p class="import-note">ℹ ' + esc(s.importRawOnly) + "</p>" : "") +
       (localOnly ? '<p class="muted small">🔒 ' + esc(s.importPrivacy) + "</p>" : "") +
       '<div class="ready-strip" id="readyStrip">' + thumbs + "</div>" +
       '<p class="import-preview">' + esc(s.importChosen) + ' <span id="readyChosen"></span></p>' +
@@ -817,7 +838,9 @@
       '<p class="import-actions">' +
       '<button type="button" class="btn primary" id="readyPdf">' + esc(s.pdf) + "</button> " +
       '<button type="button" class="btn outline" id="readyDocx">' + esc(s.docx) + "</button> " +
-      '<button type="button" class="btn outline" id="readyEdit">' + esc(s.importEdit) + "</button></p>";
+      '<button type="button" class="btn outline" id="readyEdit">' + esc(s.importEdit) + "</button></p>" +
+      (parsed.rawText ? '<details class="import-raw"><summary>' + esc(s.importRaw) +
+        '</summary><pre>' + esc(String(parsed.rawText).slice(0, 6000)) + "</pre></details>" : "");
     $("modal").classList.remove("hidden");
     function paintReady() {
       var tpl = currentTpl();
@@ -848,42 +871,110 @@
     if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest", inline: "center" });
   }
   function reviewImport(parsed, localOnly) {
-    if (!parsed || !parsed.found.length) { toast(t().importBad); return; }
+    if (!parsed) { toast(t().importBad); return; }
+    if (!parsed.found.length) {
+      /* Text was read but no fields recognised: never show an empty CV.
+         Put the read text into the summary and show it in full below. */
+      var raw = String(parsed.rawText || "").trim();
+      if (raw.length < 20) { toast(t().importErrEmpty); return; }
+      parsed.data.summary = raw.slice(0, 900);
+      parsed.found = ["summary"];
+      parsed.rawOnly = true;
+    }
     applyImported(parsed);
     toast(t().imported);
     showImportedReady(parsed, localOnly);
   }
+  function showImportProgress(pct, stageText) {
+    var s = t();
+    if ($("importProgressBar")) {
+      $("importProgressBar").style.width = Math.max(2, Math.min(100, pct)) + "%";
+      $("importProgressPct").textContent = Math.round(pct) + "%";
+      if (stageText) $("importProgressStage").textContent = stageText;
+      return;
+    }
+    $("modalBody").innerHTML = "<h2>" + esc(s.importWorking) + "</h2>" +
+      '<p class="muted">' + esc(s.importWorkingSub) + "</p>" +
+      '<div class="import-progress"><div id="importProgressBar" style="width:2%"></div></div>' +
+      '<p class="import-progress-meta"><span id="importProgressStage">' + esc(stageText || s.importStageLoad) +
+      '</span> <strong id="importProgressPct">0%</strong></p>' +
+      '<p class="muted small">🔒 ' + esc(s.importPrivacy) + "</p>";
+    $("modal").classList.remove("hidden");
+  }
+  function importErrorText(code) {
+    var s = t();
+    return { heic: s.importErrHeic, decode: s.importErrDecode, "lib-load": s.importErrLib,
+             timeout: s.importErrTimeout, empty: s.importErrEmpty }[code] || s.importErrGeneric;
+  }
+  function showImportError(code, file, isPdf) {
+    var s = t();
+    $("modalBody").innerHTML = "<h2>⚠ " + esc(s.importFailT) + "</h2>" +
+      '<p class="import-note">' + esc(importErrorText(code)) + "</p>" +
+      '<p class="import-actions">' +
+      '<button type="button" class="btn primary" id="importRetryBtn">' + esc(s.importRetry) + "</button> " +
+      '<button type="button" class="btn outline" id="importCloudBtn">' + esc(s.importCloudTry) + "</button> " +
+      '<button type="button" class="btn outline" id="importPasteBtn">' + esc(s.importPasteInstead) + "</button></p>";
+    $("modal").classList.remove("hidden");
+    $("importRetryBtn").onclick = function () { localOcr(file, isPdf); };
+    $("importCloudBtn").onclick = function () { cloudOcr(file); };
+    $("importPasteBtn").onclick = function () {
+      $("modal").classList.add("hidden"); store.step = 8; openEditor();
+    };
+  }
   function localOcr(file, isPdf) {
     var s = t();
-    toast(s.importOcrLoad);
-    var lastPct = -1;
+    showImportProgress(1, s.importStageLoad);
     var onProgress = function (status, p) {
       var pct = Math.round((p || 0) * 100);
-      if (pct !== lastPct && pct % 10 === 0) { lastPct = pct; toast(s.importOcrLocal + " " + pct + "%"); }
+      var stage = s.importStageRead;
+      if (status === "preparing") stage = s.importStagePrepare;
+      else if (/loading|initializing/.test(status || "")) stage = s.importStageLoad;
+      else if (status === "page") stage = s.importStagePage;
+      showImportProgress(Math.max(2, pct), stage);
     };
     var job = isPdf ? window.CVOcr.recognizePdf(file, onProgress)
                     : window.CVOcr.recognizeImage(file, onProgress);
     job.then(function (text) {
-      if (text && String(text).trim().length >= 20) {
-        reviewImport(window.CVImporter.parseCVText(text), true);
-      } else cloudOcr(file);
-    }).catch(function () { cloudOcr(file); });
+      if (!text || String(text).trim().length < 20) {
+        showImportError("empty", file, isPdf); return;
+      }
+      var parsed = window.CVImporter.parseCVText(text);
+      /* Mixed ara+eng can garble a single-language CV. If few fields were
+         recognised, retry once in the dominant script only and keep the
+         better result. */
+      if (!isPdf && parsed.found.length < 5) {
+        var latin = (text.match(/[A-Za-z]/g) || []).length;
+        var arabic = (text.match(/[\u0600-\u06FF]/g) || []).length;
+        var langs = latin >= arabic ? "eng" : "ara";
+        showImportProgress(5, s.importStageRead);
+        return window.CVOcr.recognizeImage(file, onProgress, langs).then(function (text2) {
+          var parsed2 = window.CVImporter.parseCVText(text2);
+          reviewImport(parsed2.found.length > parsed.found.length ? parsed2 : parsed, true);
+        }).catch(function () { reviewImport(parsed, true); });
+      }
+      reviewImport(parsed, true);
+    }).catch(function (e) {
+      showImportError((e && e.code) || "ocr-failed", file, isPdf);
+    });
   }
   function cloudOcr(file) {
     var s = t();
-    if (!window.confirm(s.importOcrConsent)) { toast(s.importNoText); return; }
+    if (!window.confirm(s.importOcrConsent)) { showImportError("ocr-failed", file, false); return; }
+    showImportProgress(50, s.importStageRead);
     var reader = new FileReader();
+    reader.onerror = function () { showImportError("decode", file, false); };
     reader.onload = function () {
       fetch("/api/ai", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ task: "ocr", lang: store.lang, payload: { dataUrl: reader.result } })
       }).then(function (r) {
-        if (r.status === 503) { toast(s.aiOff); return null; }
+        if (r.status === 503) { toast(s.aiOff); showImportError("lib-load", file, false); return null; }
         if (!r.ok) throw new Error("ocr");
         return r.json();
       }).then(function (data) {
         if (data && data.text) reviewImport(window.CVImporter.parseCVText(data.text), false);
-      }).catch(function () { toast(s.importBad); });
+        else if (data) showImportError("empty", file, false);
+      }).catch(function () { showImportError("ocr-failed", file, false); });
     };
     reader.readAsDataURL(file);
   }
@@ -891,18 +982,18 @@
     var s = t();
     if (!file) return;
     if (file.size > 10 * 1024 * 1024) { toast(s.importTooBig); return; }
-    toast(s.importReading);
     var name = (file.name || "").toLowerCase();
     var isPdf = /\.pdf$/.test(name) || file.type === "application/pdf";
-    var isImg = /^image\//.test(file.type);
+    var isImg = /^image\//.test(file.type) || /\.(png|jpe?g|webp|heic|heif)$/.test(name);
     var done = function (text) {
       if (!text || String(text).trim().length < 20) {
-        if (isPdf || isImg) localOcr(file, isPdf); else toast(s.importBad);
+        if (isPdf || isImg) localOcr(file, isPdf);
+        else showImportError("empty", file, false);
         return;
       }
       reviewImport(window.CVImporter.parseCVText(text), true);
     };
-    var fail = function () { toast(s.importBad); };
+    var fail = function () { showImportError("ocr-failed", file, isPdf); };
     if (/\.json$/.test(name) || file.type === "application/json") {
       file.text().then(function (text) {
         try {
@@ -927,12 +1018,13 @@
     } else if (/\.docx$/.test(name)) {
       file.arrayBuffer().then(function (buf) { return window.CVImporter.extractDocx(buf); })
         .then(done).catch(fail);
-    } else if (/\.pdf$/.test(name) || file.type === "application/pdf") {
+    } else if (isPdf) {
+      showImportProgress(5, s.importStagePage);
       file.arrayBuffer().then(function (buf) { return window.CVImporter.extractPdf(buf); })
         .then(done).catch(function () { localOcr(file, true); });
-    } else if (/^image\//.test(file.type)) {
+    } else if (isImg) {
       localOcr(file, false);
-    } else fail();
+    } else showImportError("decode", file, false);
   }
 
   /* ---------- Export ---------- */

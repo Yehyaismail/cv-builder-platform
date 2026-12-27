@@ -486,3 +486,8 @@ input:focus,select:focus,textarea:focus{border-color:#1550c8;box-shadow:0 0 0 3p
 .ready-thumb .cv-page{width:794px;min-height:1123px;transform:scale(.166);transform-origin:top left;box-shadow:none}
 [dir=rtl] .ready-thumb .cv-page{transform-origin:top right}
 .ready-preview{max-height:62vh;margin-top:.6rem}
+
+.import-progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:1rem 0 .5rem}
+.import-progress>div{height:100%;background:linear-gradient(90deg,var(--brand),var(--gold,#c9a227));border-radius:999px;transition:width .4s ease}
+.import-progress-meta{display:flex;justify-content:space-between;gap:1rem;color:var(--ink2)}
+.import-raw{margin-top:1rem}.import-raw pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;max-height:40vh;overflow:auto;font:inherit;font-size:.85rem}
